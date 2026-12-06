@@ -1,34 +1,30 @@
 /**
- * @param {string} s
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
  * @return {number}
  */
-function numDecodings(s) {
-  const n = s.length;
+function maxPathSum(root) {
+  let max = -Infinity;
 
-  const dp = new Array(n + 1).fill(0);
+  const dfs = (node) => {
+    if (node === null) return 0;
 
-  // Base case
-  dp[0] = 1;
+    const leftGain = Math.max(dfs(node.left), 0);
+    const rightGain = Math.max(dfs(node.right), 0);
 
-  for (let i = 1; i <= n; i++) {
-    let way = 0;
-    // Case 1: last digit decoded alone (invalid if it's '0')
-    const lastDigit = s[i - 1];
-    const canDecodeSingle = lastDigit !== "0";
-    if (canDecodeSingle) {
-      way = dp[i - 1];
-    }
+    max = Math.max(max, node.val + leftGain + rightGain);
 
-    // Case 2: last two digits decoded together (valid if it's 10-26)
-    if (i >= 2) {
-      const twoDigits = Number(s.slice(i - 2, i));
-      const canDecodeDouble = twoDigits >= 10 && twoDigits <= 26;
-      if (canDecodeDouble) {
-        way += dp[i - 2];
-      }
-    }
-    dp[i] = way;
-  }
+    return node.val + Math.max(leftGain, rightGain);
+  };
 
-  return dp[n];
+  dfs(root);
+
+  return max;
 }

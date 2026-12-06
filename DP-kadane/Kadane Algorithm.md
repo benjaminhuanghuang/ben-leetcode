@@ -3,8 +3,22 @@
 Kadane's Algorithm is an efficient algorithm to find the maximum sum of a contiguous subarray within a one-dimensional numeric array.
 
 It operates in O(n) time complexity, making it highly efficient for this problem.
+Space complexity is O(1)
 
-Here’s a step-by-step explanation of Kadane's Algorithm:
+## DP State
+
+dp[i] = 以 nums[i] 结尾的最大子数组和
+
+## State Transition
+
+对于每个位置，有两种选择：
+
+- 从当前位置重新开始一个 subarray。
+- 接着之前的 subarray 继续累加。
+
+dp[i] = max(nums[i], dp[i-1] + nums[i])
+
+## explanation of Kadane's Algorithm
 
 - Initialization:
 

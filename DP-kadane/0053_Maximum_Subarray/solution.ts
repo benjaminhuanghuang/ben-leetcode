@@ -16,13 +16,13 @@ function maxSubArray(nums: number[]): number {
 }
 
 function maxSubArray_Kadane(nums: number[]): number {
-  let maxEndingHere = nums[0];
-  let maxSoFar = nums[0];
+  let curr = nums[0];
+  let best = nums[0];
 
   for (let i = 1; i < nums.length; i++) {
-    maxEndingHere = Math.max(nums[i], maxEndingHere + nums[i]);
-    maxSoFar = Math.max(maxSoFar, maxEndingHere);
+    curr = Math.max(nums[i], curr + nums[i]);
+    best = Math.max(best, curr);
   }
 
-  return maxSoFar;
+  return best;
 }
